@@ -26,15 +26,15 @@
     --wood: #071733;
     --amber: #5b9bff;
     --linen: #ece6d8;
-    --text: #e4ebf5;
-    --muted: #92a0b5;
+    --text: #f1f5fb;
+    --muted: #b9c5d6;
     --serif: "Cormorant Garamond", Georgia, serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--black); color: var(--text);
-    font: 300 17px/1.6 Jost, "Helvetica Neue", Helvetica, sans-serif;
+    font: 400 18px/1.65 Jost, "Helvetica Neue", Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
@@ -57,9 +57,9 @@
     background: linear-gradient(90deg, rgba(5,15,35,.78), rgba(5,15,35,.35));
     backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
   }
-  .bar h2, .bar h1 { margin: 0; font-weight: 300; letter-spacing: .06em; line-height: 1.1; color: #fff; }
+  .bar h2, .bar h1 { margin: 0; font-weight: 400; letter-spacing: .06em; line-height: 1.1; color: #fff; }
   .bar h2 { font-size: clamp(24px, 3.4vw, 36px); }
-  .bar p { margin: 4px 0 0; font-size: 16px; letter-spacing: .05em; color: rgba(255,255,255,.82); }
+  .bar p { margin: 4px 0 0; font-size: 17px; letter-spacing: .04em; color: rgba(255,255,255,.92); }
   .tab {
     position: absolute; left: 0; bottom: 0; width: 66px; height: 100%;
     background: rgba(47,111,214,.72); display: flex; align-items: flex-start; justify-content: center; padding-top: 22px;
@@ -70,7 +70,7 @@
   .shots img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.8) contrast(.97); transition: filter .3s; }
   .shots figure:hover img { filter: none; }
   .shots figure + figure { border-left: 3px solid rgba(0,0,0,.65); }
-  .shots figcaption { position: absolute; top: 12px; right: 12px; font-family: var(--serif); font-size: 15px; letter-spacing: .12em; color: #fff; background: rgba(0,0,0,.45); padding: 1px 10px 2px; }
+  .shots figcaption { position: absolute; top: 12px; right: 12px; font-size: 14px; font-weight: 500; letter-spacing: .06em; color: #fff; background: rgba(0,0,0,.6); padding: 1px 10px 2px; }
 
   /* hero */
   .hero { aspect-ratio: 16 / 8; background: radial-gradient(ellipse at 70% 45%, #7fb2ff 0%, #2f6fd6 30%, #0d2a5c 62%, var(--wood) 100%); }
@@ -83,16 +83,16 @@
   .hero .bar { left: 0; padding-left: 32px; padding-top: 22px; padding-bottom: 24px; background: linear-gradient(90deg, rgba(2,8,22,.82), rgba(2,8,22,.2)); }
   .hero h1 { font-size: clamp(30px, 5vw, 56px); font-weight: 300; letter-spacing: .08em; color: #fff; margin: 0; }
   .hero .bar p { font-size: clamp(16px, 1.8vw, 20px); font-weight: 400; letter-spacing: .1em; margin-top: 6px; }
-  .under { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 30px; padding: 16px 2px 0; font-family: var(--serif); font-size: 19px; letter-spacing: .1em; color: var(--muted); }
+  .under { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 30px; padding: 16px 2px 0; font-size: 18px; letter-spacing: .04em; color: var(--muted); }
   .under a { text-decoration: none; border-bottom: 1px solid rgba(138,184,255,.5); color: var(--gold); }
 
   /* sections */
   section { padding: 84px 0 0; }
-  .sec-title { font-size: 30px; font-weight: 300; letter-spacing: .14em; margin: 0 0 30px; }
+  .sec-title { font-size: 30px; font-weight: 400; letter-spacing: .14em; margin: 0 0 30px; }
   .project + .project { margin-top: 64px; }
   .detail { display: grid; grid-template-columns: 240px 1fr; gap: 28px; padding: 22px 2px 0; }
-  .role { font-size: 16px; color: var(--muted); line-height: 1.5; }
-  .role strong { display: block; color: var(--text); font-weight: 400; font-size: 17px; }
+  .role { font-size: 16.5px; color: var(--muted); line-height: 1.55; }
+  .role strong { display: block; color: var(--text); font-weight: 500; font-size: 18px; }
   .detail ul { margin: 0; padding-left: 18px; max-width: 62ch; }
   .detail li { margin-bottom: 6px; }
   .detail li::marker { color: var(--gold); }
@@ -104,7 +104,7 @@
   /* experience */
   .jobs { display: grid; gap: 34px; }
   .job { display: grid; grid-template-columns: 240px 1fr; gap: 28px; padding-top: 26px; border-top: 1px solid rgba(228,235,245,.14); }
-  .job h3 { margin: 0 0 6px; font-size: 19px; font-weight: 400; letter-spacing: .03em; }
+  .job h3 { margin: 0 0 6px; font-size: 19px; font-weight: 500; letter-spacing: .03em; }
   .job ul { margin: 0; padding-left: 18px; max-width: 62ch; }
   .job li::marker { color: var(--gold); }
   .shots-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
@@ -115,7 +115,7 @@
   /* skills + education */
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
   dl { margin: 0; display: grid; grid-template-columns: 150px 1fr; gap: 12px 20px; }
-  dt { color: var(--gold); font-family: var(--serif); font-size: 19px; letter-spacing: .06em; line-height: 1.4; }
+  dt { color: var(--gold); font-weight: 500; font-size: 17px; letter-spacing: .03em; line-height: 1.5; }
   dd { margin: 0; }
   .edu p { margin: 0 0 8px; }
   .edu .school { font-size: 20px; font-weight: 400; }
@@ -203,10 +203,10 @@
         <div class="bar"><h2>SimplySign</h2><p>Bedside incident reports for nurses</p></div>
       </div>
       <div class="detail">
-        <div class="role"><strong>Co-founder</strong>Fall 2026<br>With Alex, UB student startup<br>2nd place, UB Startup Bootcamp</div>
+        <div class="role"><strong>Co-founder, hardware</strong>Fall 2026<br>Co-founded with Alex<br>2nd place, UB Startup Bootcamp</div>
         <div><ul>
           <li>E-ink tablet and charging hub that let nurses complete and sign incident reports at the bedside, pre-filled from the health record.</li>
-          <li>Built a working prototype in a 3D-printed case.</li>
+          <li>Built the tablet from a jailbroken Kindle. Designed and 3D-printed its case.</li>
           <li>Won 2nd place and a cash prize at UB's Startup Bootcamp.</li>
         </ul>
         <div class="shots-row">
@@ -232,7 +232,9 @@
         <div><ul>
           <li>Ran printing for 5 subteams: 100+ requests, 30+ unique parts, 1–2 day turnaround.</li>
           <li>Designed pin-jointed, field-repairable treads in Fusion 360 over 6+ iterations. Co-designed printed drive bearings.</li>
-          <li>Tested treads in sand and snow. Checked chassis displacement with FEA.</li>
+          <li>First treads failed in sand and snow testing. Added a rough textured underside for grip.</li>
+          <li>Used FEA to find material the frame didn't need, then generative design to remove it.</li>
+          <li>The rover competed at ASME IAM3D.</li>
         </ul>
         <div class="shots-row">
           <figure tabindex="0"><img src="images/axolotl-drivetrain.jpg" alt="Tread and sprocket layout"></figure>
@@ -279,6 +281,7 @@
         <ul>
           <li>Arduino and accelerometer device that reads green slope and suggests a putt.</li>
           <li>Modeled and 3D-printed the enclosure through several versions.</li>
+          <li>It worked on real greens. Its putt suggestions were a rough guide.</li>
         </ul>
       </div>
     </article>
@@ -299,6 +302,7 @@
           <li>Designed Fusion 360 mounts for IR, LiDAR, IMU and spectrometer sensors on a 2U payload.</li>
           <li>Made the mounts, PCB housings and vibration test rigs by CNC milling and 3D printing.</li>
           <li>Supported vibration testing and sensor selection.</li>
+          <li>The payload flew. The thermal camera returned data; a programming error stopped the LiDAR, spectrometer and camera.</li>
         </ul>
         <div class="shots-row contain">
           <figure tabindex="0"><img src="images/lasagna-diagram.jpg" alt="Payload block diagram"></figure>
