@@ -107,10 +107,9 @@
   .job h3 { margin: 0 0 6px; font-size: 19px; font-weight: 400; letter-spacing: .03em; }
   .job ul { margin: 0; padding-left: 18px; max-width: 62ch; }
   .job li::marker { color: var(--gold); }
-  .shots-row { display: flex; gap: 10px; margin-top: 16px; }
-  .shots-row figure { margin: 0; width: 150px; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; background: #fff; }
+  .shots-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .shots-row figure { margin: 0; flex: 0 1 150px; min-width: 84px; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; background: #fff; }
   .shots-row.contain img { object-fit: contain !important; }
-  .job .shots-row figure { margin: 0; width: 150px; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; }
   .job .shots-row img, .detail .shots-row img { width: 100%; height: 100%; object-fit: cover; }
 
   /* skills + education */
@@ -187,11 +186,35 @@
   </div>
   <div class="under">
     <span>Additive manufacturing, CAD and testing</span>
-    <span>Seeking Summer 2027 internships, <a href="#contact">get in touch</a></span>
+    <span>Co-founder of SimplySign. Seeking Summer 2027 internships, <a href="#contact">get in touch</a></span>
   </div>
 
   <section id="projects" aria-labelledby="projects-h">
     <h2 class="sec-title" id="projects-h">Projects</h2>
+
+    <article class="project">
+      <div class="panel p-simply">
+        <div class="shots">
+          <figure tabindex="0"><img src="images/simplysign-desk.jpg" alt="SimplySign tablet showing a fall report" style="object-position:50% 55%"><figcaption>prototype</figcaption></figure>
+          <figure tabindex="0"><img src="images/simplysign-render.jpg" alt="Render of the SimplySign tablet and hub"><figcaption>tablet and hub</figcaption></figure>
+          <figure tabindex="0"><img src="images/simplysign-team.jpg" alt="Lochitha and co-founder Alex with the prototype at Startup Bootcamp" style="object-position:60% 50%"><figcaption>Startup Bootcamp</figcaption></figure>
+        </div>
+        <div class="tab"><span>2026</span></div>
+        <div class="bar"><h2>SimplySign</h2><p>Bedside incident reports for nurses</p></div>
+      </div>
+      <div class="detail">
+        <div class="role"><strong>Co-founder</strong>Fall 2026<br>With Alex, UB student startup<br>2nd place, UB Startup Bootcamp</div>
+        <div><ul>
+          <li>E-ink tablet and charging hub that let nurses complete and sign incident reports at the bedside, pre-filled from the health record.</li>
+          <li>Built a working prototype in a 3D-printed case.</li>
+          <li>Won 2nd place and a cash prize at UB's Startup Bootcamp.</li>
+        </ul>
+        <div class="shots-row">
+          <figure tabindex="0"><img src="images/simplysign-prototype.jpg" alt="Prototype front and back"></figure>
+        </div>
+        </div>
+      </div>
+    </article>
 
     <article class="project">
       <div class="panel p-axolotl">
@@ -217,6 +240,7 @@
     <article class="project">
       <div class="panel p-vortek">
         <div class="shots">
+          <figure tabindex="0"><img src="images/vortek-cad-1.jpg" alt="SolidWorks model of the go-kart frame"><figcaption>CAD</figcaption></figure>
           <figure tabindex="0"><img src="images/vortek-frame.jpg" alt="Aluminum go-kart frame on the build table" style="object-position:50% 60%"><figcaption>frame</figcaption></figure>
           <figure tabindex="0"><img src="images/vortek-build.jpg" alt="Team assembling the frame" style="object-position:50% 40%"><figcaption>build</figcaption></figure>
         </div>
@@ -225,11 +249,15 @@
       </div>
       <div class="detail">
         <div class="role"><strong>Frame Design Lead</strong>May to Aug 2025<br>3-person frame team</div>
-        <ul>
+        <div><ul>
           <li>Designed and assembled the aluminum frame in SolidWorks.</li>
           <li>Built it from aluminum tube with 3D-printed connectors and CNC-machined mounts.</li>
           <li>Secured a $250+ materials sponsorship from PolyMaker.</li>
         </ul>
+        <div class="shots-row contain">
+          <figure tabindex="0"><img src="images/vortek-cad-2.jpg" alt="SolidWorks frame model, rear view"></figure>
+        </div>
+        </div>
       </div>
     </article>
 
@@ -287,9 +315,12 @@
           <ul>
             <li>Tune and maintain the lab's 3D printers. Cut failed prints by more than half.</li>
             <li>Build parametric Fusion 360 models of rehab objects.</li>
+            <li>Added iron beads to a printed grip for weight and sound feedback during pouring practice.</li>
             <li>Support research on a wearable IMU rehab device.</li>
           </ul>
           <div class="shots-row">
+            <figure tabindex="0"><img src="images/mrehab-pour.jpg" alt="Phone grip for pouring practice"></figure>
+            <figure tabindex="0"><img src="images/mrehab-beads.jpg" alt="Iron beads added mid-print"></figure>
             <figure tabindex="0"><img src="images/mrehab-grip-yellow.jpg" alt="Printed rehab grip"></figure>
             <figure tabindex="0"><img src="images/mrehab-grip-black.jpg" alt="Rehab grip, next version"></figure>
             <figure tabindex="0"><img src="images/lab-printer.jpg" alt="Lab 3D printer"></figure>
