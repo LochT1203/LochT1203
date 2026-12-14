@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lochitha Thambeliyagoda · Mechanical Engineering Portfolio</title>
+<meta name="description" content="Mechanical Engineering student at the University at Buffalo: additive manufacturing, CAD design, prototyping and testing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #2a2a28;
+    --ink-soft: #5d5a54;
+    --page: #f1ede4;
+    --cream: #ece5d6;
+    --white: #f8f5ee;
+    --blue: #4f7fb3;
+    --blue-soft: #c7d6e6;
+    --yellow: #e3b23c;
+    --green: #56704a;
+    --green-soft: #c9d3c0;
+    --tan: #ead9bd;
+    --kraft: #b98f63;
+    --tape: rgba(214, 186, 132, .78);
+    --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .35' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink);
+    font: 16px/1.6 Outfit, system-ui, sans-serif;
+    background: var(--page) var(--noise);
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- paper primitives ---------- */
+  .paper { position: relative; isolation: isolate; }
+  .paper::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: var(--c, var(--white)) var(--noise);
+    background-image: var(--noise), var(--fibers);
+    background-color: var(--c, var(--white));
+    filter: url(#torn) drop-shadow(0 3px 4px rgba(60,45,25,.18));
+  }
+  .tape {
+    position: absolute; top: -14px; left: 50%; width: 92px; height: 28px;
+    transform: translateX(-50%) rotate(var(--r, -2deg));
+    background: var(--tape) var(--noise);
+    clip-path: polygon(3% 8%, 97% 0, 100% 50%, 96% 100%, 2% 94%, 0 45%);
+    z-index: 2;
+  }
+
+  /* ---------- nav ---------- */
+  nav { position: relative; z-index: 5; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  .brand { font-weight: 600; font-size: 26px; letter-spacing: -.02em; text-decoration: none; }
+  nav ul { display: flex; align-items: center; gap: 30px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { text-decoration: none; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  nav ul a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--ink); color: var(--white) !important;
+    padding: 11px 22px; border-radius: 999px; font-size: 14px !important;
+    text-transform: none !important; letter-spacing: 0 !important;
+  }
+
+  /* ---------- hero collage ---------- */
+  .hero { position: relative; height: 640px; overflow: hidden; margin-top: -6px; }
+  .hero .layer { position: absolute; }
+  .hero svg.collage { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-card {
+    position: absolute; left: max(28px, calc(50% - 512px)); bottom: 46px;
+    width: min(440px, calc(100% - 56px)); padding: 38px 34px 32px; --c: var(--white);
+  }
+  .hero-card .kicker { font-family: "Courier Prime", monospace; font-size: 13px; color: var(--ink-soft); letter-spacing: .04em; }
+  .hero-card h1 { font-size: clamp(40px, 5.4vw, 58px); line-height: 1.02; margin: 8px 0 16px; letter-spacing: -.025em; font-weight: 700; }
+  .hero-card p { margin: 0 0 24px; color: var(--ink-soft); font-size: 17px; }
+  .askbar {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+    border: 1.5px solid #cfc8b9; border-radius: 999px; padding: 8px 8px 8px 18px; background: #fbf9f4;
+    color: var(--ink-soft); font-size: 15px; transition: border-color .2s;
+  }
+  .askbar:hover { border-color: var(--ink); }
+  .askbar .spark { font-size: 18px; color: var(--ink); }
+  .askbar .go {
+    margin-left: auto; width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--white);
+    display: grid; place-items: center; font-size: 18px;
+  }
+  .blink { animation: blink 5s infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+  .wiggle { animation: wiggle 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes wiggle { 0%,100% { transform: rotate(0); } 50% { transform: rotate(4deg); } }
+
+  /* ---------- torn divider ---------- */
+  .tear { display: block; width: 100%; height: 34px; margin-top: -30px; position: relative; z-index: 3; }
+
+  /* ---------- sections ---------- */
+  section { padding: 80px 0 40px; }
+  .eyebrow { font-family: "Courier Prime", monospace; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+  h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.05; margin: 6px 0 12px; letter-spacing: -.02em; }
+  .sub { color: var(--ink-soft); max-width: 560px; margin: 0 0 48px; font-size: 17px; }
+
+  /* stats as paper scraps */
+  .scraps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+  .scrap { padding: 26px 22px 22px; text-align: center; }
+  .scrap:nth-child(1) { --c: var(--white); transform: rotate(-1.5deg); }
+  .scrap:nth-child(2) { --c: var(--tan); transform: rotate(1deg); }
+  .scrap:nth-child(3) { --c: var(--blue-soft); transform: rotate(-.6deg); }
+  .scrap:nth-child(4) { --c: var(--green-soft); transform: rotate(1.4deg); }
+  .scrap b { display: block; font-size: 38px; line-height: 1.1; letter-spacing: -.02em; }
+  .scrap span { font-size: 14px; color: var(--ink-soft); }
+
+  /* project cards */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px 40px; }
+  .card { padding: 38px 32px 30px; display: grid; grid-template-columns: 128px 1fr; gap: 22px; align-items: start; }
+  .card.cream { --c: var(--cream); }
+  .card.blue  { --c: var(--blue-soft); }
+  .card.green { --c: var(--green-soft); }
+  .card.tan   { --c: var(--tan); }
+  .card:nth-child(odd) { transform: rotate(-.5deg); }
+  .card:nth-child(even) { transform: rotate(.6deg); }
+  .card svg.icon { width: 128px; height: 128px; filter: drop-shadow(0 2px 2px rgba(60,45,25,.2)); }
+  .card h3 { margin: 6px 0 4px; font-size: 24px; line-height: 1.15; letter-spacing: -.01em; }
+  .card .meta { font-family: "Courier Prime", monospace; font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .card p { margin: 0 0 14px; color: #44413b; }
+  details summary {
+    cursor: pointer; list-style: none; font-weight: 600; font-size: 14px;
+    display: inline-flex; align-items: center; gap: 6px;
+    border-bottom: 1.5px solid var(--ink); padding-bottom: 1px;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "→"; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(90deg); }
+  details ul { margin: 12px 0 0; padding-left: 18px; color: #44413b; font-size: 15px; }
+  details li { margin-bottom: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tags span {
+    font-family: "Courier Prime", monospace; font-size: 12.5px; padding: 2px 9px;
+    background: rgba(255,255,255,.55); border: 1px dashed rgba(42,42,40,.35); border-radius: 3px;
+  }
+
+  /* taped polaroid photos */
+  .photos { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px; margin-top: 8px; }
+  .polaroid {
+    position: relative; margin: 0; flex: 1 1 150px; max-width: 240px;
+    background: #fbf9f4 var(--noise); padding: 9px 9px 0;
+    box-shadow: 0 3px 8px rgba(60,45,25,.22); transform: rotate(var(--t, -1.5deg));
+    transition: transform .2s; cursor: zoom-in;
+  }
+  .polaroid:nth-child(2) { --t: 1.8deg; }
+  .polaroid:nth-child(3) { --t: -.8deg; }
+  .polaroid:hover { transform: rotate(0) scale(1.04); z-index: 3; }
+  .polaroid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #ddd; }
+  .polaroid.tall img { aspect-ratio: 3 / 4; }
+  .polaroid figcaption { font-family: "Courier Prime", monospace; font-size: 12px; text-align: center; padding: 7px 2px 9px; color: var(--ink-soft); }
+  .polaroid::after {
+    content: ""; position: absolute; top: -10px; left: 50%; width: 58px; height: 20px;
+    transform: translateX(-50%) rotate(-3deg); background: var(--tape);
+    clip-path: polygon(3% 8%, 97% 0, 100% 50%, 96% 100%, 2% 94%, 0 45%);
+  }
+
+  /* headshot */
+  .who { display: flex; align-items: center; gap: 14px; }
+  .avatar { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 3px solid #fbf9f4; box-shadow: 0 2px 5px rgba(60,45,25,.25); }
+  .portrait { max-width: 220px; margin: 0 0 18px; }
+  .portrait img { aspect-ratio: 1; }
+
+  /* lightbox */
+  .lightbox { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(30,26,20,.82); padding: 30px; cursor: zoom-out; }
+  .lightbox.open { display: grid; }
+  .lightbox figure { margin: 0; background: #fbf9f4; padding: 12px 12px 0; max-width: min(1000px, 94vw); }
+  .lightbox img { display: block; max-width: 100%; max-height: 78vh; }
+  .lightbox figcaption { font-family: "Courier Prime", monospace; text-align: center; padding: 10px; font-size: 14px; }
+
+  .readmore { display: inline-block; margin-top: 14px; font-weight: 600; font-size: 14px; text-decoration: none; background: var(--ink); color: var(--white); padding: 7px 14px; border-radius: 999px; }
+  .readmore:hover { background: var(--blue); }
+
+  /* case study */
+  .case { padding: 46px 48px 40px; --c: var(--white); }
+  .case-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; margin-bottom: 36px; }
+  .case-head h3 { font-size: 32px; line-height: 1.1; margin: 6px 0 12px; letter-spacing: -.02em; }
+  .case-head p { color: #44413b; margin: 0 0 10px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 40px; }
+  .fact { padding: 18px 16px 14px; text-align: center; --c: var(--tan); }
+  .fact:nth-child(3n+2) { --c: var(--blue-soft); }
+  .fact:nth-child(3n) { --c: var(--green-soft); }
+  .fact b { display: block; font-size: 28px; line-height: 1.1; }
+  .fact span { font-size: 13px; color: var(--ink-soft); }
+  .steps { display: grid; gap: 34px; }
+  .step { display: grid; grid-template-columns: 70px 1fr 300px; gap: 24px; align-items: start; }
+  .step .n { font-family: "Courier Prime", monospace; font-size: 44px; font-weight: 700; color: var(--yellow); line-height: 1; }
+  .step h4 { margin: 4px 0 8px; font-size: 21px; }
+  .step p, .step li { color: #44413b; }
+  .step ul { margin: 6px 0 0; padding-left: 18px; }
+  .step .polaroid { max-width: 300px; cursor: zoom-in; }
+  @media (max-width: 900px) {
+    .case { padding: 34px 24px; }
+    .case-head, .step { grid-template-columns: 1fr; gap: 14px; }
+    .facts { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* experience: stacked notes */
+  .notes { display: grid; gap: 30px; }
+  .note { padding: 30px 34px 26px 34px; --c: var(--white); display: grid; grid-template-columns: 220px 1fr; gap: 28px; }
+  .note:nth-child(2) { --c: #f3ecdc; transform: rotate(.4deg); }
+  .note:nth-child(1) { transform: rotate(-.3deg); }
+  .note .when { font-family: "Courier Prime", monospace; font-size: 14px; color: var(--ink-soft); }
+  .note .org { font-weight: 600; font-size: 18px; margin-top: 4px; }
+  .note h3 { margin: 0 0 8px; font-size: 21px; }
+  .note ul { margin: 0; padding-left: 18px; color: #44413b; }
+  .note li { margin-bottom: 5px; }
+  .note .lines { background: repeating-linear-gradient(transparent 0 27px, rgba(79,127,179,.18) 27px 28px); }
+
+  /* skills as pinned tickets */
+  .skillgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+  .ticket { padding: 30px 22px 24px; }
+  .ticket:nth-child(1) { --c: var(--blue-soft); transform: rotate(-1deg); }
+  .ticket:nth-child(2) { --c: var(--tan); transform: rotate(.8deg); }
+  .ticket:nth-child(3) { --c: var(--green-soft); transform: rotate(-.4deg); }
+  .ticket:nth-child(4) { --c: var(--cream); transform: rotate(1.1deg); }
+  .ticket h4 { margin: 0 0 12px; font-size: 18px; }
+  .ticket ul { list-style: none; margin: 0; padding: 0; font-size: 15px; color: #44413b; }
+  .ticket li { padding: 4px 0; border-bottom: 1px dashed rgba(42,42,40,.25); }
+  .ticket li:last-child { border: 0; }
+
+  /* education */
+  .edu { padding: 40px 40px 34px; --c: var(--white); display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+  .edu h3 { margin: 0 0 6px; font-size: 24px; line-height: 1.2; }
+  .edu p { margin: 6px 0; color: #44413b; }
+  .stamp {
+    display: inline-block; margin-top: 14px; padding: 6px 14px; border: 2.5px solid var(--blue); color: var(--blue);
+    font-family: "Courier Prime", monospace; font-weight: 700; letter-spacing: .08em; transform: rotate(-4deg); border-radius: 4px;
+  }
+
+  /* contact */
+  .contact { text-align: center; padding-bottom: 100px; }
+  .contact .sub { margin: 0 auto 30px; }
+  .contact .btnrow { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-paper { text-decoration: none; padding: 14px 26px; font-weight: 600; --c: var(--yellow); display: inline-block; }
+  .btn-paper.alt { --c: var(--blue-soft); }
+  .btn-paper:hover { transform: rotate(-1.5deg) translateY(-2px); }
+  .btn-paper { transition: transform .2s; }
+
+  /* footer */
+  footer { position: relative; background: var(--kraft) var(--noise); background-image: var(--noise), var(--fibers); padding: 60px 0 46px; text-align: center; }
+  footer .edge { position: absolute; top: -22px; left: 0; width: 100%; height: 30px; }
+  footer nav ul { justify-content: center; gap: 18px; font-family: "Courier Prime", monospace; }
+  footer nav ul li + li::before { content: "•"; margin-right: 18px; }
+  footer nav ul a { font-size: 14px; }
+  .seal { display: inline-flex; align-items: center; gap: 14px; margin-top: 26px; font-size: 18px; font-weight: 600; }
+  .seal::before, .seal::after { content: ""; width: 22px; height: 1.5px; background: var(--ink); }
+  .seal span { border: 1.5px solid var(--ink); border-radius: 50%; padding: 4px 16px; }
+  footer small { display: block; margin-top: 18px; font-family: "Courier Prime", monospace; font-size: 12px; color: #4b3a28; }
+
+  @media (max-width: 900px) {
+    .hero { height: auto; padding: 400px 0 60px; }
+    .hero svg.collage { height: 470px; bottom: auto; }
+    .hero-card { position: relative; left: auto; bottom: auto; margin: 0 auto; }
+    .cards { grid-template-columns: 1fr; }
+    .scraps, .skillgrid { grid-template-columns: repeat(2, 1fr); }
+    .note, .edu { grid-template-columns: 1fr; gap: 12px; }
+  }
+  @media (max-width: 620px) {
+    nav ul li:not(:last-child) { display: none; }
+    .card { grid-template-columns: 1fr; }
+    .card svg.icon { width: 96px; height: 96px; }
+    .scraps, .skillgrid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .blink, .wiggle { animation: none; } }
+</style>
+</head>
+<body>
+
+<!-- shared SVG filters: torn paper edges + paper grain -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="torn" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="3" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="tornBig" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" seed="8" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 0.55" result="ga"/>
+    <feComposite in="ga" in2="d" operator="in" result="grain"/>
+    <feMerge><feMergeNode in="d"/><feMergeNode in="grain"/></feMerge>
+  </filter>
+  <filter id="shadow"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#3c2d19" flood-opacity=".25"/></filter>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Lochitha</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a class="pill" href="#contact">Get in touch</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="collage" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g filter="url(#shadow)">
+      <!-- background scraps -->
+      <g filter="url(#tornBig)">
+        <rect x="-40" y="-40" width="1520" height="720" fill="#e7dfcf"/>
+        <path d="M-40 -40 H560 L470 150 L300 260 L120 330 L-40 360 Z" fill="#e3b23c"/>
+        <path d="M-40 120 L210 60 L330 210 L180 420 L-40 470 Z" fill="#d9a62f"/>
+        <path d="M-40 420 L180 380 L240 680 H-40 Z" fill="#cfc6b4"/>
+        <path d="M1110 340 L1480 230 V600 L1180 520 Z" fill="#56704a"/>
+        <path d="M1200 560 L1480 470 V700 H1180 Z" fill="#4f7fb3"/>
+        <path d="M1250 -40 H1480 V160 L1300 120 Z" fill="#d7ccb8"/>
+      </g>
+      <!-- the character: a paper-cut rover buddy -->
+      <g filter="url(#tornBig)">
+        <path d="M330 120 C380 40 560 10 760 30 C940 50 1110 90 1150 220 C1190 360 1170 520 1120 680 H360 C330 560 320 420 330 300 Z" fill="#4f7fb3"/>
+        <path d="M600 40 C700 20 820 30 900 60 L860 160 L640 150 Z" fill="#5d8cbf" opacity=".85"/>
+        <path d="M980 300 L1150 260 L1160 420 L1010 440 Z" fill="#46729f" opacity=".9"/>
+        <!-- antenna -->
+        <path d="M770 34 L790 -40 L806 -40 L788 36 Z" fill="#2f3f50"/>
+      </g>
+      <!-- eyes -->
+      <g filter="url(#torn)">
+        <ellipse cx="690" cy="230" rx="72" ry="78" fill="#efe9dc"/>
+        <ellipse cx="900" cy="222" rx="70" ry="76" fill="#efe9dc"/>
+      </g>
+      <g class="blink">
+        <ellipse cx="702" cy="240" rx="32" ry="34" fill="#2e2e2c"/>
+        <ellipse cx="912" cy="232" rx="31" ry="33" fill="#2e2e2c"/>
+      </g>
+      <!-- smile -->
+      <path d="M720 345 C760 330 880 325 930 338 C910 410 860 440 815 438 C760 436 730 400 720 345 Z" fill="#2e2e2c" filter="url(#torn)"/>
+      <!-- paper gear held up -->
+      <g class="wiggle" filter="url(#torn)">
+        <g transform="translate(1020 470)">
+          <path fill="#e3b23c" d="M-14 -70h28l5 18 16 7 16-10 20 20-10 16 7 16 18 5v28l-18 5-7 16 10 16-20 20-16-10-16 7-5 18h-28l-5-18-16-7-16 10-20-20 10-16-7-16-18-5v-28l18-5 7-16-10-16 20-20 16 10 16-7z"/>
+          <circle r="22" fill="#4f7fb3"/>
+        </g>
+      </g>
+    </g>
+    <!-- ink motion marks -->
+    <g stroke="#2e2e2c" stroke-width="11" stroke-linecap="round">
+      <path d="M1188 70 L1166 140"/><path d="M1238 160 L1310 126"/><path d="M1246 214 L1330 196"/>
+    </g>
+  </svg>
+
+  <div class="hero-card paper">
+    <div class="who"><img class="avatar" src="images/headshot.jpg" alt="Lochitha Thambeliyagoda"><div class="kicker">MECHANICAL ENGINEERING · UB</div></div>
+    <h1>Design it.<br>Print it.<br>Test it.</h1>
+    <p>I'm Lochitha Thambeliyagoda, a Mechanical Engineering student who builds rovers, go-karts and CubeSat payloads with CAD, 3D printing and CNC.</p>
+    <a class="askbar" href="#projects">
+      <span class="spark">✦</span> See what I've been building
+      <span class="go">→</span>
+    </a>
+  </div>
+</header>
+
+<svg class="tear" viewBox="0 0 1440 34" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 14 L40 8 L90 16 L150 6 L210 14 L280 4 L340 15 L400 7 L470 16 L530 5 L600 13 L660 6 L730 15 L800 4 L860 14 L930 7 L990 16 L1060 5 L1120 13 L1190 6 L1250 15 L1320 7 L1380 14 L1440 8 V34 H0 Z" fill="#f1ede4"/>
+</svg>
+
+<section style="padding-top:50px">
+  <div class="wrap">
+    <div class="scraps">
+      <div class="scrap paper"><b>100+</b><span>print requests fulfilled for a 50-member rover team</span></div>
+      <div class="scrap paper"><b>4</b><span>engineering builds, led or co-led</span></div>
+      <div class="scrap paper"><b>&gt;50%</b><span>fewer failed prints after lab printer tuning</span></div>
+      <div class="scrap paper"><b>6+</b><span>tread design iterations, tested in sand and snow</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">01 · Projects</div>
+    <h2>Things I've built</h2>
+    <p class="sub">From the first sketch to sand pits, snow trials and vibration tables.</p>
+
+    <div class="cards">
+
+      <article class="card cream paper">
+        <span class="tape" style="--r:-3deg"></span>
+        <svg class="icon" viewBox="0 0 128 128" aria-hidden="true">
+          <g filter="url(#torn)">
+            <rect x="22" y="36" width="70" height="30" rx="4" fill="#4f7fb3"/>
+            <rect x="12" y="66" width="104" height="34" rx="17" fill="#56704a"/>
+          </g>
+          <rect x="84" y="24" width="6" height="16" fill="#2e2e2c"/>
+          <circle cx="40" cy="50" r="7" fill="#f8f5ee"/><circle cx="62" cy="50" r="7" fill="#f8f5ee"/>
+          <circle cx="40" cy="51" r="3" fill="#2e2e2c"/><circle cx="62" cy="51" r="3" fill="#2e2e2c"/>
+          <g fill="#ece5d6"><circle cx="30" cy="83" r="9"/><circle cx="54" cy="83" r="9"/><circle cx="78" cy="83" r="9"/><circle cx="100" cy="83" r="9"/></g>
+          <g stroke="#2e2e2c" stroke-width="4" stroke-linecap="round"><path d="M102 22 l10 -8"/><path d="M106 34 l14 -2"/></g>
+        </svg>
+        <div>
+          <h3>The Axolotl rover</h3>
+          <div class="meta">ASME IAM3D · Additive Manufacturing Lead · Oct 2025 – Apr 2026</div>
+          <p>Ran the print shop for a 50-person competition rover and designed its anti-sand treads.</p>
+          <details>
+            <summary>What I did</summary>
+            <ul>
+              <li>Led additive manufacturing for a 50-member, 5-subteam team, fulfilling 100+ print requests (30+ unique components) with a typical 1–2 day turnaround.</li>
+              <li>Designed pin-jointed anti-sand treads in Fusion 360 over 6+ iterations, with modular, field-repairable links; co-designed 3D-printed drive bearings.</li>
+              <li>Tested printed treads and structural parts in sand-bed and snow trials, using traction and durability data to guide design iterations.</li>
+              <li>Ran FEA on the chassis design to check displacement under load.</li>
+            </ul>
+          </details>
+          <div class="tags"><span>Fusion 360</span><span>DfAM</span><span>FEA</span><span>3D printing</span><span>Field testing</span></div>
+          <a class="readmore" href="#case-study">Read the case study →</a>
+        </div>
+        <div class="photos"><figure class="polaroid"><img src="images/axolotl-assembly.jpg" alt="Drivetrain assembly" loading="lazy"><figcaption>Drivetrain assembly</figcaption></figure><figure class="polaroid"><img src="images/axolotl-drivetrain.jpg" alt="Tread &amp; sprocket layout" loading="lazy"><figcaption>Tread &amp; sprocket layout</figcaption></figure><figure class="polaroid"><img src="images/axolotl-fea.jpg" alt="Chassis FEA" loading="lazy"><figcaption>Chassis FEA</figcaption></figure></div>
+      </article>
+
+      <article class="card blue paper">
+        <span class="tape" style="--r:2deg"></span>
+        <svg class="icon" viewBox="0 0 128 128" aria-hidden="true">
+          <g filter="url(#torn)">
+            <path d="M14 78 L34 58 H74 L88 44 H104 L114 78 Z" fill="#e3b23c"/>
+            <path d="M52 58 L58 40 H72 L70 58 Z" fill="#ece5d6"/>
+          </g>
+          <circle cx="34" cy="86" r="14" fill="#2e2e2c"/><circle cx="100" cy="86" r="14" fill="#2e2e2c"/>
+          <circle cx="34" cy="86" r="5" fill="#ece5d6"/><circle cx="100" cy="86" r="5" fill="#ece5d6"/>
+          <g stroke="#2e2e2c" stroke-width="4" stroke-linecap="round"><path d="M2 60 h10"/><path d="M0 72 h8"/></g>
+        </svg>
+        <div>
+          <h3>Project Vortek</h3>
+          <div class="meta">Electric go-kart · Frame Design Lead · May – Aug 2025</div>
+          <p>Designed and built an aluminum go-kart frame with printed and CNC-machined parts.</p>
+          <details>
+            <summary>What I did</summary>
+            <ul>
+              <li>Led a 3-person team to design and digitally assemble an aluminum go-kart frame in SolidWorks, checking fit and clearances in the full assembly before any tube was cut.</li>
+              <li>Fabricated the frame from aluminum tubing with 3D-printed connectors and CNC-machined mounts using shop power tools.</li>
+              <li>On the outreach side, secured a $250+ materials sponsorship from filament supplier PolyMaker and produced technical content showcasing its products.</li>
+            </ul>
+          </details>
+          <div class="tags"><span>SolidWorks</span><span>CNC</span><span>Fabrication</span><span>Sponsorship</span></div>
+        </div>
+        <div class="photos"><figure class="polaroid tall"><img src="images/vortek-frame.jpg" alt="Frame on the build table" loading="lazy"><figcaption>Frame on the build table</figcaption></figure><figure class="polaroid tall"><img src="images/vortek-build.jpg" alt="Build day" loading="lazy"><figcaption>Build day</figcaption></figure></div>
+      </article>
+
+      <article class="card green paper">
+        <span class="tape" style="--r:-1deg"></span>
+        <svg class="icon" viewBox="0 0 128 128" aria-hidden="true">
+          <g filter="url(#torn)">
+            <ellipse cx="64" cy="98" rx="58" ry="16" fill="#8aa47b"/>
+            <path d="M70 26 L104 38 L70 50 Z" fill="#c94f3d"/>
+          </g>
+          <rect x="66" y="24" width="5" height="76" fill="#2e2e2c"/>
+          <ellipse cx="69" cy="99" rx="8" ry="3" fill="#2e2e2c"/>
+          <circle cx="30" cy="94" r="7" fill="#f8f5ee" filter="url(#torn)"/>
+          <path d="M38 92 Q50 86 60 96" stroke="#2e2e2c" stroke-width="3" fill="none" stroke-dasharray="4 5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h3>PuttPal</h3>
+          <div class="meta">Personal project · High school · Feb 2024 – Jan 2025</div>
+          <p>A handheld golf aid that reads the slope of a green and suggests how to putt.</p>
+          <details>
+            <summary>What I did</summary>
+            <ul>
+              <li>Built a digital golf aid using an Arduino and accelerometer to measure green slope and give putting advice.</li>
+                            <li>Prototyped and iterated the device through 3D modeling, 3D printing and programming to improve usability and performance.</li>
+              <li>Next step explored: a Raspberry Pi and LiDAR version to map greens in 3D.</li>
+            </ul>
+          </details>
+          <div class="tags"><span>Arduino</span><span>Raspberry Pi</span><span>LiDAR</span><span>3D printing</span></div>
+        </div>
+        <div class="photos"><figure class="polaroid tall"><img src="images/puttpal-device.jpg" alt="The PuttPal prototype" loading="lazy"><figcaption>The PuttPal prototype</figcaption></figure><figure class="polaroid"><img src="images/puttpal-inside.jpg" alt="Arduino inside" loading="lazy"><figcaption>Arduino inside</figcaption></figure></div>
+      </article>
+
+      <article class="card tan paper">
+        <span class="tape" style="--r:3deg"></span>
+        <svg class="icon" viewBox="0 0 128 128" aria-hidden="true">
+          <g filter="url(#torn)">
+            <rect x="8" y="48" width="34" height="26" fill="#4f7fb3"/>
+            <rect x="86" y="48" width="34" height="26" fill="#4f7fb3"/>
+            <rect x="46" y="30" width="36" height="62" rx="3" fill="#ece5d6"/>
+          </g>
+          <path d="M42 61 h4 M82 61 h4" stroke="#2e2e2c" stroke-width="4"/>
+          <path d="M25 48 v26 M103 48 v26" stroke="#2e2e2c" stroke-width="2" opacity=".5"/>
+          <circle cx="64" cy="46" r="7" fill="#2e2e2c"/>
+          <rect x="54" y="62" width="20" height="18" fill="#e3b23c"/>
+          <g stroke="#2e2e2c" stroke-width="4" stroke-linecap="round"><path d="M64 10 v10"/><path d="M44 16 l6 8"/><path d="M84 16 l-6 8"/></g>
+        </svg>
+        <div>
+          <h3>LASAGNA-E</h3>
+          <div class="meta">NASA TechRise · High school · Structures Lead · Sep 2023 – Jul 2024</div>
+          <p>Sensor mounts and test rigs for a 2U CubeSat payload, funded by NASA and Astrobotic.</p>
+          <details>
+            <summary>What I did</summary>
+            <ul>
+              <li>Designed brackets and sensor mounts in Fusion 360 for IR, LiDAR, IMU and spectrometer sensors on a 2U CubeSat payload (Landing Attitude and Spectrographic Analysis for Ground Navigation).</li>
+              <li>Fabricated sensor mounts, PCB housings and vibration test rigs using CNC milling and 3D printing to meet specifications.</li>
+              <li>Supported vibration testing, data management and bill of materials (BOM) sensor selection to validate deployment readiness.</li>
+            </ul>
+          </details>
+          <div class="tags"><span>Fusion 360</span><span>CNC milling</span><span>Vibration testing</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="case-study">
+  <div class="wrap">
+    <div class="eyebrow">Case study</div>
+    <h2>The Axolotl: printing a competition rover</h2>
+    <p class="sub">How a 50-person team got 30+ unique parts printed, and how the tread design changed over six iterations.</p>
+    <div class="case paper">
+      <span class="tape" style="--r:-2deg"></span>
+      <div class="case-head">
+        <div>
+          <div class="eyebrow">ASME IAM3D · Oct 2025 – Apr 2026</div>
+          <h3>The problem</h3>
+          <p>ASME's IAM3D challenge asks student teams to build a rover where additive manufacturing does the heavy lifting. Our rover had to drive through loose sand and snow, and every printed part had to fit inside a 30 × 30 × 30 cm print envelope.</p>
+          <p><strong>My role:</strong> Additive Manufacturing Lead for all 5 subteams, and designer of the anti-sand treads. I also co-designed the 3D-printed drive bearings.</p>
+        </div>
+        <figure class="polaroid"><img src="images/axolotl-assembly.jpg" alt="Drivetrain assembly in Fusion 360" loading="lazy"><figcaption>Drivetrain assembly in Fusion 360</figcaption></figure>
+      </div>
+      <div class="facts">
+        <div class="fact paper"><b>50</b><span>team members across 5 subteams</span></div>
+        <div class="fact paper"><b>100+</b><span>print requests fulfilled</span></div>
+        <div class="fact paper"><b>30+</b><span>unique printed components</span></div>
+        <div class="fact paper"><b>1–2 days</b><span>typical print turnaround</span></div>
+        <div class="fact paper"><b>6+</b><span>tread design iterations</span></div>
+        <div class="fact paper"><b>30 cm</b><span>cube print envelope every part had to fit</span></div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <div>
+            <h4>Running the print pipeline</h4>
+            <p>Five subteams sent parts to one print queue. I took each request, checked that it would print cleanly within our 30 cm envelope, and kept a typical turnaround of 1–2 days across 100+ requests.</p>
+          </div>
+          <figure class="polaroid"><img src="images/axolotl-drivetrain.jpg" alt="Tread and sprocket layout" loading="lazy"><figcaption>Tread and sprocket layout</figcaption></figure>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <div>
+            <h4>Designing treads for sand</h4>
+            <p>The rover runs on treads built for loose sand. I designed them in Fusion 360 as pin-jointed links:</p>
+            <ul>
+              <li><strong>Modular:</strong> each link is a small print, so a full tread never has to fit in one print envelope.</li>
+              <li><strong>Field-repairable:</strong> a broken link can be swapped by pulling one pin.</li>
+              <li><strong>Printed bearings:</strong> I co-designed fully 3D-printed drive bearings to match the printed drivetrain.</li>
+            </ul>
+          </div>
+          <figure class="polaroid"><img src="images/axolotl-bearing.jpg" alt="3D-printed drive bearing" loading="lazy"><figcaption>3D-printed drive bearing</figcaption></figure>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <div>
+            <h4>Checking the chassis with FEA</h4>
+            <p>The chassis design was checked with finite element analysis (FEA) for displacement under load, to see where the printed structure flexes most.</p>
+          </div>
+          <figure class="polaroid"><img src="images/axolotl-fea.jpg" alt="Chassis displacement (FEA)" loading="lazy"><figcaption>Chassis displacement (FEA)</figcaption></figure>
+        </div>
+        <div class="step">
+          <div class="n">04</div>
+          <div>
+            <h4>Testing in sand and snow</h4>
+            <p>Printed treads and structural parts went through sand-bed and snow trials. Traction and durability results from each round fed the next tread iteration, six times over.</p>
+          </div>
+          <div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">02 · Experience</div>
+    <h2>Where I've worked</h2>
+    <p class="sub">Research, engineering and industry roles.</p>
+    <div class="notes">
+      <div class="note paper">
+        <span class="tape" style="left:110px;--r:-4deg"></span>
+        <div><div class="when">Aug 2026 – Present</div><div class="org">University at Buffalo</div><div class="when">Mentor: Dr. Lora Cavuoto</div></div>
+        <div>
+          <h3>Undergraduate Research Assistant, mRehab</h3>
+          <ul>
+            <li>Calibrate printers and tune print parameters, cutting failed prints by more than half; troubleshoot and maintain 3D printer equipment.</li>
+            <li>Parametrize 3D-printable rehabilitation objects in Fusion 360, creating customizable, documented designs for repeatable fabrication.</li>
+            <li>Support early-stage research on a wearable IMU-based upper-extremity rehabilitation device and its smartphone integration.</li>
+          </ul>
+          <div class="photos"><figure class="polaroid"><img src="images/mrehab-grip-yellow.jpg" alt="Printed rehab grip" loading="lazy"><figcaption>Printed rehab grip</figcaption></figure><figure class="polaroid"><img src="images/mrehab-grip-black.jpg" alt="Grip, next iteration" loading="lazy"><figcaption>Grip, next iteration</figcaption></figure><figure class="polaroid"><img src="images/lab-printer.jpg" alt="Lab printer upkeep" loading="lazy"><figcaption>Lab printer upkeep</figcaption></figure></div>
+        </div>
+      </div>
+      <div class="note paper">
+        <span class="tape" style="left:auto;right:60px;--r:3deg"></span>
+        <div><div class="when">Aug 2025</div><div class="org">Bohler Engineering</div><div class="when">Melville, NY</div></div>
+        <div>
+          <h3>Extern</h3>
+          <ul>
+            <li>Helped draft schematics and technical drawings in AutoCAD for commercial and industrial site projects, from client requirements through code-compliant design.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note paper">
+        <span class="tape" style="left:140px;--r:-1deg"></span>
+        <div><div class="when">May 2023 – Jul 2025</div><div class="org">Metropolitan Golf Association</div><div class="when">Elmsford, NY</div></div>
+        <div>
+          <h3>Intern</h3>
+          <ul>
+            <li>Analyzed weekly sales and inventory data across 5 golf courses, building reports that led to a 40%+ stock cut on underperforming products.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">03 · Toolbox</div>
+    <h2>What I work with</h2>
+    <p class="sub">The tools that take a part from CAD to the test bench.</p>
+    <div class="skillgrid">
+      <div class="ticket paper"><span class="tape"></span><h4>CAD &amp; Design</h4><ul><li>Fusion 360</li><li>SolidWorks</li><li>Siemens NX</li><li>AutoCAD</li><li>Parametric modeling</li><li>Technical drawings</li></ul></div>
+      <div class="ticket paper"><span class="tape" style="--r:3deg"></span><h4>Manufacturing</h4><ul><li>3D printing</li><li>CNC machining</li><li>Prototyping</li><li>Equipment troubleshooting</li><li>Print parameter tuning</li></ul></div>
+      <div class="ticket paper"><span class="tape" style="--r:-4deg"></span><h4>Testing &amp; Analysis</h4><ul><li>Vibration testing</li><li>Materials testing</li><li>FEA (Fusion 360, Ansys)</li><li>MATLAB · Python</li><li>SimFlow (CFD)</li></ul></div>
+      <div class="ticket paper"><span class="tape" style="--r:1deg"></span><h4>Electronics</h4><ul><li>Arduino</li><li>Raspberry Pi</li><li>Microcontrollers</li><li>LiDAR · IMU</li><li>Accelerometers</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">04 · About</div>
+    <h2>School &amp; everything else</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="edu paper">
+      <span class="tape" style="--r:-2deg"></span>
+      <div>
+        <figure class="polaroid portrait"><img src="images/headshot.jpg" alt="Lochitha Thambeliyagoda"><figcaption>Lochitha</figcaption></figure>
+        <h3>University at Buffalo, State University of New York</h3>
+        <p>B.S. in Mechanical Engineering, Minor in Manufacturing · GPA 3.3/4.0</p>
+        <p>School of Engineering and Applied Sciences</p>
+        <span class="stamp">CLASS OF 2029</span>
+      </div>
+      <div>
+        <p><strong>Activities:</strong> Residential Advisor · ASME (Project Co-Lead, Event Coordinator) · UB Space Bulls (Arm Sub-team)</p>
+        <p><strong>Languages:</strong> English, Sinhala (fluent), French (conversational)</p>
+        <p><strong>Based in:</strong> Buffalo, NY</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="eyebrow">05 · Contact</div>
+    <h2>Let's build something.</h2>
+    <p class="sub">I'm looking for mechanical engineering, additive manufacturing and design internships. Say hello.</p>
+    <div class="btnrow">
+      <a class="btn-paper paper" href="mailto:lochithathambeliyagoda@gmail.com">Email me →</a>
+      <a class="btn-paper alt paper" href="https://www.linkedin.com/in/lochitha" target="_blank" rel="noopener">LinkedIn →</a>
+      <a class="btn-paper paper" style="--c: var(--green-soft)" href="Lochitha_Thambeliyagoda_Portfolio.pdf" download>PDF portfolio ↓</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <svg class="edge" viewBox="0 0 1440 30" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 18 L50 10 L110 20 L170 8 L240 18 L300 6 L370 17 L430 9 L500 19 L560 7 L630 16 L700 8 L760 18 L830 6 L890 17 L960 9 L1020 19 L1090 7 L1150 16 L1220 8 L1280 18 L1350 9 L1440 16 V30 H0 Z" fill="#b98f63"/>
+  </svg>
+  <nav>
+    <ul>
+      <li><a href="#projects">PROJECTS</a></li>
+      <li><a href="#experience">EXPERIENCE</a></li>
+      <li><a href="#skills">SKILLS</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+  </nav>
+  <div class="seal"><span>Lochitha</span></div>
+  <small>© 2026 Lochitha Thambeliyagoda · Buffalo, NY</small>
+</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><figure><img alt=""><figcaption></figcaption></figure></div>
+<script>
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
+  document.querySelectorAll('.photos .polaroid, .case .polaroid').forEach(f => f.addEventListener('click', () => {
+    const img = f.querySelector('img'); lbImg.src = img.src; lbImg.alt = img.alt;
+    lbCap.textContent = f.querySelector('figcaption').textContent; lb.classList.add('open');
+  }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
