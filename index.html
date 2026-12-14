@@ -20,14 +20,14 @@
 <style>
   :root {
     --black: #000;
-    --sage: #8fa68a;
-    --sage-deep: #5f7a5b;
-    --gold: #d8c27a;
-    --wood: #3a2417;
-    --amber: #e0a457;
+    --blue: #2f6fd6;
+    --blue-deep: #0d2a5c;
+    --gold: #8ab8ff;
+    --wood: #071733;
+    --amber: #5b9bff;
     --linen: #ece6d8;
-    --text: #e9e3d6;
-    --muted: #a39d90;
+    --text: #e4ebf5;
+    --muted: #92a0b5;
     --serif: "Cormorant Garamond", Georgia, serif;
   }
   * { box-sizing: border-box; }
@@ -50,11 +50,11 @@
 
   /* shared panel: a wide "cover" */
   .panel { position: relative; overflow: hidden; aspect-ratio: 16 / 7; background: var(--wood); }
-  .strip { position: absolute; top: 0; bottom: 0; width: 6px; background: linear-gradient(transparent, rgba(255,240,210,.85) 30%, rgba(255,240,210,.85) 70%, transparent); box-shadow: 0 0 18px rgba(255,220,160,.7); }
+  .strip { position: absolute; top: 0; bottom: 0; width: 6px; background: linear-gradient(transparent, rgba(200,225,255,.85) 30%, rgba(200,225,255,.85) 70%, transparent); box-shadow: 0 0 18px rgba(120,180,255,.75); }
   .glass { position: absolute; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
   .bar {
     position: absolute; left: 66px; right: 0; bottom: 0; padding: 16px 28px 18px 28px;
-    background: linear-gradient(90deg, rgba(60,40,30,.72), rgba(60,40,30,.35));
+    background: linear-gradient(90deg, rgba(5,15,35,.78), rgba(5,15,35,.35));
     backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
   }
   .bar h2, .bar h1 { margin: 0; font-weight: 300; letter-spacing: .06em; line-height: 1.1; color: #fff; }
@@ -62,29 +62,29 @@
   .bar p { margin: 4px 0 0; font-size: 16px; letter-spacing: .05em; color: rgba(255,255,255,.82); }
   .tab {
     position: absolute; left: 0; bottom: 0; width: 66px; height: 100%;
-    background: rgba(140,40,40,.62); display: flex; align-items: flex-start; justify-content: center; padding-top: 22px;
+    background: rgba(47,111,214,.72); display: flex; align-items: flex-start; justify-content: center; padding-top: 22px;
   }
   .tab span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 15px; letter-spacing: .18em; color: rgba(255,255,255,.88); }
   .shots { position: absolute; inset: 0; display: flex; }
   .shots figure { margin: 0; flex: 1; position: relative; cursor: zoom-in; overflow: hidden; }
-  .shots img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.22) saturate(.85) contrast(.95) brightness(1.04); transition: filter .3s; }
+  .shots img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.8) contrast(.97); transition: filter .3s; }
   .shots figure:hover img { filter: none; }
   .shots figure + figure { border-left: 3px solid rgba(0,0,0,.65); }
   .shots figcaption { position: absolute; top: 12px; right: 12px; font-family: var(--serif); font-size: 15px; letter-spacing: .12em; color: #fff; background: rgba(0,0,0,.45); padding: 1px 10px 2px; }
 
   /* hero */
-  .hero { aspect-ratio: 16 / 8; background: radial-gradient(ellipse at 70% 45%, #f3c27a 0%, #c9803f 28%, #6b3d22 60%, var(--wood) 100%); }
-  .hero .render { position: absolute; right: 4%; top: 8%; width: 46%; aspect-ratio: 1; mix-blend-mode: multiply; filter: sepia(.35) contrast(1.05); }
+  .hero { aspect-ratio: 16 / 8; background: radial-gradient(ellipse at 70% 45%, #7fb2ff 0%, #2f6fd6 30%, #0d2a5c 62%, var(--wood) 100%); }
+  .hero .render { position: absolute; right: 4%; top: 8%; width: 46%; aspect-ratio: 1; mix-blend-mode: luminosity; opacity: .92; }
   .hero .render img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
   .hero .face { position: absolute; left: 7%; top: 12%; width: 22%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 6px rgba(255,255,255,.18), 0 10px 40px rgba(0,0,0,.4); }
-  .hero .face img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.15) saturate(.9); }
+  .hero .face img { width: 100%; height: 100%; object-fit: cover; }
   .hero .ring { position: absolute; left: 4%; top: 6%; width: 30%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); }
   .hero .ring.r2 { left: 1%; top: 0; width: 36%; border-color: rgba(255,255,255,.18); }
-  .hero .bar { left: 0; padding-left: 32px; padding-top: 22px; padding-bottom: 24px; background: linear-gradient(90deg, rgba(25,15,10,.78), rgba(25,15,10,.2)); }
+  .hero .bar { left: 0; padding-left: 32px; padding-top: 22px; padding-bottom: 24px; background: linear-gradient(90deg, rgba(2,8,22,.82), rgba(2,8,22,.2)); }
   .hero h1 { font-size: clamp(30px, 5vw, 56px); font-weight: 300; letter-spacing: .08em; color: #fff; margin: 0; }
   .hero .bar p { font-size: clamp(16px, 1.8vw, 20px); font-weight: 400; letter-spacing: .1em; margin-top: 6px; }
   .under { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 30px; padding: 16px 2px 0; font-family: var(--serif); font-size: 19px; letter-spacing: .1em; color: var(--muted); }
-  .under a { text-decoration: none; border-bottom: 1px solid rgba(216,194,122,.5); color: var(--gold); }
+  .under a { text-decoration: none; border-bottom: 1px solid rgba(138,184,255,.5); color: var(--gold); }
 
   /* sections */
   section { padding: 84px 0 0; }
@@ -98,32 +98,20 @@
   .detail li::marker { color: var(--gold); }
 
   /* panel colour moods */
-  .p-axolotl { background: #2b2018; }
-  .p-vortek { background: #23281f; }
-  .p-vortek .bar { background: linear-gradient(90deg, rgba(48,62,44,.78), rgba(48,62,44,.3)); }
-  .p-vortek .tab { background: rgba(143,166,138,.7); }
-  .p-putt { background: #d9d2c4; }
-  .p-putt .bar { background: linear-gradient(90deg, rgba(90,84,74,.7), rgba(90,84,74,.25)); }
-  .p-putt .tab { background: rgba(120,110,96,.6); }
-
-  /* text-only cover: the sage "lounge" banner */
-  .p-sat { background: linear-gradient(#f4f1ea, #cfd0cb); }
-  .p-sat .band { position: absolute; left: 0; right: 0; top: 0; height: 40%; background: var(--sage); display: flex; align-items: center; gap: 22px; padding: 0 34px; }
-  .p-sat .band svg { width: 74px; height: 74px; flex: none; }
-  .p-sat .band h2 { margin: 0; font-weight: 400; font-size: clamp(24px, 3.4vw, 38px); letter-spacing: .06em; color: var(--gold); }
-  .p-sat .band p { margin: 2px 0 0; color: #f6efd6; letter-spacing: .06em; font-size: 16px; }
-  .p-sat .stones { position: absolute; left: 0; right: 0; bottom: 0; height: 60%; }
-  .p-sat .tab { background: rgba(95,122,91,.75); top: 40%; height: 60%; }
+  .panel:not(.hero) { background: #06101f; }
+  .p-vortek .tab, .p-putt .tab { background: rgba(13,42,92,.8); }
 
   /* experience */
   .jobs { display: grid; gap: 34px; }
-  .job { display: grid; grid-template-columns: 240px 1fr; gap: 28px; padding-top: 26px; border-top: 1px solid rgba(233,227,214,.14); }
+  .job { display: grid; grid-template-columns: 240px 1fr; gap: 28px; padding-top: 26px; border-top: 1px solid rgba(228,235,245,.14); }
   .job h3 { margin: 0 0 6px; font-size: 19px; font-weight: 400; letter-spacing: .03em; }
   .job ul { margin: 0; padding-left: 18px; max-width: 62ch; }
   .job li::marker { color: var(--gold); }
-  .job .shots-row { display: flex; gap: 10px; margin-top: 16px; }
+  .shots-row { display: flex; gap: 10px; margin-top: 16px; }
+  .shots-row figure { margin: 0; width: 150px; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; background: #fff; }
+  .shots-row.contain img { object-fit: contain !important; }
   .job .shots-row figure { margin: 0; width: 150px; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; }
-  .job .shots-row img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.2) saturate(.85); }
+  .job .shots-row img, .detail .shots-row img { width: 100%; height: 100%; object-fit: cover; }
 
   /* skills + education */
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
@@ -138,10 +126,10 @@
   .links { display: flex; flex-wrap: wrap; gap: 14px; }
   .links a {
     text-decoration: none; padding: 12px 22px; font-size: 16px; letter-spacing: .08em;
-    border: 1px solid rgba(216,194,122,.55); color: var(--gold);
+    border: 1px solid rgba(138,184,255,.55); color: var(--gold);
   }
-  .links a:hover { background: rgba(216,194,122,.12); }
-  footer { text-align: center; font-family: var(--serif); letter-spacing: .14em; color: #6d685e; padding: 0 0 40px; font-size: 16px; }
+  .links a:hover { background: rgba(138,184,255,.12); }
+  footer { text-align: center; font-family: var(--serif); letter-spacing: .14em; color: #5d6a7e; padding: 0 0 40px; font-size: 16px; }
 
   /* lightbox */
   .lightbox { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(0,0,0,.9); padding: 30px; cursor: zoom-out; }
@@ -164,10 +152,6 @@
     .detail, .job, .two { grid-template-columns: 1fr; gap: 14px; }
     dl { grid-template-columns: 1fr; gap: 2px; }
     dd { margin-bottom: 12px; }
-    .p-sat .band { height: 55%; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; }
-    .p-sat .band svg { width: 48px; height: 48px; }
-    .p-sat .stones { height: 45%; }
-    .p-sat .tab { top: 55%; height: 45%; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shots img { transition: none; } }
 </style>
@@ -269,34 +253,26 @@
 
     <article class="project">
       <div class="panel p-sat">
-        <div class="band">
-          <svg viewBox="0 0 80 80" fill="none" stroke="#d8c27a" stroke-width="2.2" aria-hidden="true">
-            <rect x="29" y="22" width="22" height="36"/><path d="M29 40h22"/>
-            <rect x="6" y="31" width="19" height="18"/><rect x="55" y="31" width="19" height="18"/>
-            <path d="M25 40h4M51 40h4M15.5 31v18M64.5 31v18"/>
-            <circle cx="40" cy="31" r="3.5"/>
-            <circle cx="40" cy="40" r="37" stroke-width="1.2" opacity=".6"/>
-          </svg>
-          <div><h2>LASAGNA-E</h2><p>NASA TechRise CubeSat payload</p></div>
+        <div class="shots">
+          <figure tabindex="0"><img src="images/lasagna-build.jpg" alt="Assembled LASAGNA-E payload" style="object-position:50% 45%"><figcaption>flight unit</figcaption></figure>
+          <figure tabindex="0"><img src="images/lasagna-cad.jpg" alt="Fusion 360 model of the payload" style="object-position:50% 40%"><figcaption>CAD</figcaption></figure>
+          <figure tabindex="0"><img src="images/lasagna-ir.jpg" alt="Infrared camera test output"><figcaption>IR test</figcaption></figure>
         </div>
-        <svg class="stones" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><radialGradient id="st" cx="40%" cy="30%"><stop offset="0" stop-color="#6b6a66"/><stop offset="1" stop-color="#1d1d1c"/></radialGradient></defs>
-          <ellipse cx="170" cy="215" rx="170" ry="48" fill="url(#st)"/>
-          <ellipse cx="400" cy="160" rx="110" ry="30" fill="url(#st)"/>
-          <ellipse cx="580" cy="118" rx="78" ry="20" fill="url(#st)"/>
-          <ellipse cx="720" cy="90" rx="56" ry="14" fill="url(#st)"/>
-          <ellipse cx="830" cy="72" rx="40" ry="10" fill="url(#st)"/>
-          <ellipse cx="915" cy="60" rx="28" ry="7" fill="url(#st)"/>
-        </svg>
         <div class="tab"><span>2023–24</span></div>
+        <div class="bar"><h2>LASAGNA-E</h2><p>NASA TechRise payload</p></div>
       </div>
       <div class="detail">
         <div class="role"><strong>Structures Lead</strong>High school, 2023 to 2024<br>Funded by NASA and Astrobotic</div>
-        <ul>
+        <div><ul>
           <li>Designed Fusion 360 mounts for IR, LiDAR, IMU and spectrometer sensors on a 2U payload.</li>
           <li>Made the mounts, PCB housings and vibration test rigs by CNC milling and 3D printing.</li>
           <li>Supported vibration testing and sensor selection.</li>
         </ul>
+        <div class="shots-row contain">
+          <figure tabindex="0"><img src="images/lasagna-diagram.jpg" alt="Payload block diagram"></figure>
+          <figure tabindex="0"><img src="images/lasagna-lidar.jpg" alt="LiDAR spot size calculation"></figure>
+        </div>
+        </div>
       </div>
     </article>
   </section>
