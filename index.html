@@ -109,6 +109,8 @@
   .job li::marker { color: var(--gold); }
   .shots-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
   .shots-row figure { margin: 0; flex: 0 1 150px; min-width: 84px; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; background: #fff; }
+  .shots-row.feature figure { flex: 0 1 auto; aspect-ratio: auto; height: 340px; background: none; }
+  .shots-row.feature img { width: auto; height: 100%; max-width: 100%; }
   .shots-row.contain img { object-fit: contain !important; }
   .job .shots-row img, .detail .shots-row img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -149,6 +151,7 @@
     .bar { left: 44px; padding-left: 16px; }
     .hero .bar { left: 0; }
     .detail, .job, .two { grid-template-columns: 1fr; gap: 14px; }
+    .shots-row.feature figure { height: 200px; }
     dl { grid-template-columns: 1fr; gap: 2px; }
     dd { margin-bottom: 12px; }
   }
@@ -204,7 +207,7 @@
         <h2 class="sec-title">Education</h2>
         <p class="school">University at Buffalo</p>
         <p>B.S. Mechanical Engineering, Minor in Manufacturing</p>
-        <p>GPA 3.3, graduating May 2029</p>
+        <p>Graduating May 2029</p>
         <p style="color:var(--muted)">ASME project co-lead, UB Space Bulls, Residential Advisor</p>
         <p style="color:var(--muted)">Sinhala (fluent), French (conversational)</p>
       </div>
@@ -345,10 +348,15 @@
           <ul>
             <li>Redesign the lab's 3D-printed phone mug, bowl, doorknob and key lock in Fusion 360 for stroke survivors to use in home exercises.</li>
             <li>Printed several mug prototypes, reworked the grip and switched the outer body from PLA to TPU to absorb drops.</li>
+            <li>Designed a spring-loaded clamp with four sliding arms so the mug can hold different phones. Printing parts for the first prototype.</li>
             <li>Added iron beads to a printed grip for weight and sound feedback during pouring practice.</li>
             <li>Research sensors for a wearable that would help patients track therapy progress.</li>
             <li>Calibrate the lab's 3D printers and fix print failures caused by slicer settings and moisture.</li>
           </ul>
+          <div class="shots-row feature">
+            <figure tabindex="0"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/mrehab-clamp.jpg"><img src="images/mrehab-clamp.gif" width="420" height="728" alt="Fusion 360 animation of a phone sliding out of the mug and into the spring clamp"></picture></figure>
+            <figure tabindex="0"><img src="images/mrehab-clamp-sketch.jpg" width="1400" height="1366" alt="First sketch of the spring-loaded phone holder"></figure>
+          </div>
           <div class="shots-row">
             <figure tabindex="0"><img src="images/mrehab-pour.jpg" alt="Phone grip for pouring practice"></figure>
             <figure tabindex="0"><img src="images/mrehab-beads.jpg" alt="Iron beads added mid-print"></figure>
@@ -384,7 +392,7 @@
 <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><div><img alt=""><p></p></div></div>
 <script>
   const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
-  const open = f => { const i = f.querySelector('img'); lbImg.src = i.src; lbImg.alt = i.alt; lbCap.textContent = i.alt; lb.classList.add('open'); };
+  const open = f => { const i = f.querySelector('img'); lbImg.src = i.currentSrc || i.src; lbImg.alt = i.alt; lbCap.textContent = i.alt; lb.classList.add('open'); };
   document.querySelectorAll('.shots figure, .shots-row figure').forEach(f => {
     f.addEventListener('click', () => open(f));
     f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(f); } });
